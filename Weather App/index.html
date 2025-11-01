@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Weather App 🌤️</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="weather-background" id="weatherBackground">
+        <div class="container">
+            <header class="header">
+                <h1 class="title">🌤️ Weather App</h1>
+                <p class="subtitle">Get real-time weather information for any city</p>
+            </header>
+
+            <div class="search-section">
+                <form class="search-form" id="searchForm">
+                    <div class="input-group">
+                        <input type="text" id="cityInput" placeholder="Enter city name..." class="city-input" required>
+                        <button type="submit" class="search-btn" id="searchBtn">
+                            <span class="search-text">Search</span>
+                            <span class="search-icon">🔍</span>
+                        </button>
+                    </div>
+                </form>
+                
+                <button class="location-btn" id="locationBtn">
+                    <span class="location-icon">📍</span>
+                    Use Current Location
+                </button>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <p id="errorText"></p>
+            </div>
+
+            <div class="weather-card" id="weatherCard" style="display: none;">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 class="city-name" id="cityName"></h2>
+                        <p class="country" id="country"></p>
+                    </div>
+                    <div class="weather-icon" id="weatherIcon"></div>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temperature">
+                        <span class="temp-value" id="temperature"></span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="weather-description" id="weatherDescription"></div>
+                    <div class="feels-like">Feels like <span id="feelsLike"></span>°C</div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">💧</div>
+                        <div class="detail-info">
+                            <span class="detail-label">Humidity</span>
+                            <span class="detail-value" id="humidity"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">💨</div>
+                        <div class="detail-info">
+                            <span class="detail-label">Wind Speed</span>
+                            <span class="detail-value" id="windSpeed"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">👁️</div>
+                        <div class="detail-info">
+                            <span class="detail-label">Visibility</span>
+                            <span class="detail-value" id="visibility"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">🌡️</div>
+                        <div class="detail-info">
+                            <span class="detail-label">Pressure</span>
+                            <span class="detail-value" id="pressure"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="last-updated">
+                    Last updated: <span id="lastUpdated"></span>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <p>Weather data provided by OpenWeatherMap API</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
